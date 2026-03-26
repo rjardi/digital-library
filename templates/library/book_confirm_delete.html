@@ -1,0 +1,18 @@
+{% extends "library/base.html" %}
+
+{% block title %}Eliminar libro - Biblioteca Digital{% endblock %}
+
+{% block content %}
+<h1>Eliminar libro</h1>
+<div class="card mt-3">
+    <div class="card-body">
+        <p>¿Estás seguro de que quieres eliminar <strong>"{{ book.title }}"</strong>?</p>
+        <p class="text-danger">Esta acción no se puede deshacer.</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            <a href="{% url 'book_detail' book.pk %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
