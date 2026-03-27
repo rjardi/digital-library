@@ -1,0 +1,33 @@
+{% extends "library/base.html" %}
+
+{% block title %}{{ author.name }} - Biblioteca Digital{% endblock %}
+
+{% block content %}
+<h1>{{ author.name }}</h1>
+
+{% if author.birth_date %}
+    <p class="text-muted">Nacimiento: {{ author.birth_date|date:"d/m/Y" }}</p>
+{% endif %}
+
+{% if author.bio %}
+    <p>{{ author.bio }}</p>
+{% endif %}
+
+<h3 class="mt-4">Libros</h3>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for book in books %}
+    <div class="col">
+        <div class="card h-100">
+            {% if book.cover %}
+                <img src="{{ book.cover.url }}" class="card-img-top book-card-cover" alt="{{ book.title }}">
+            {% endif %}
+            <div class="card-body">
+                <h5><a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a></h5>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+        <p class="text-muted">Este autor no tiene libros registrados.</p>
+    {% endfor %}
+</div>
+{% endblock %}
