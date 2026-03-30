@@ -1,0 +1,18 @@
+{% extends "library/base.html" %}
+
+{% block title %}Confirmar préstamo - Biblioteca Digital{% endblock %}
+
+{% block content %}
+<h1>Confirmar préstamo</h1>
+<div class="card mt-3">
+    <div class="card-body">
+        <p>¿Quieres pedir prestado <strong>"{{ book.title }}"</strong>?</p>
+        <p>Tendrás 14 días para devolverlo.</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success">Confirmar préstamo</button>
+            <a href="{% url 'book_detail' book.pk %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

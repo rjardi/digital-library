@@ -1,0 +1,17 @@
+{% extends "library/base.html" %}
+
+{% block title %}Confirmar devolución - Biblioteca Digital{% endblock %}
+
+{% block content %}
+<h1>Confirmar devolución</h1>
+<div class="card mt-3">
+    <div class="card-body">
+        <p>¿Quieres devolver <strong>"{{ loan.book.title }}"</strong>?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">Confirmar devolución</button>
+            <a href="{% url 'my_loans' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
